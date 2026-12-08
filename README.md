@@ -95,7 +95,14 @@ cd ml
 cd dashboard
 docker compose up -d
 ```
-Open the dashboard at http://localhost:3000 (frontend) and API at http://localhost:5000 (backend).
+Start the frontend separately:
+```bash
+cd dashboard/frontend
+npm install
+npm run dev
+```
+Open the frontend at http://localhost:5173 and the dashboard API at http://localhost:8001.
+The MLflow UI runs at http://localhost:5000 when the ML Compose stack is started.
 
 ---
 
@@ -211,14 +218,20 @@ docker compose \
 ## Future Roadmap
 - [x] Implement ETL pipelines with Apache Airflow
 - [x] Build ML pipelines with MLflow integration
-- [ ] Set up infrastructure with Docker, Helm, Terraform
-- [x] Create web dashboard with React frontend
-- [ ] Add reaction severity prediction pipeline
-- [ ] Integrate Synthea patient simulation data
-- [ ] Deploy ML models with FastAPI endpoints
-- [ ] Enhance dashboard with advanced analytics
-- [ ] Move warehouse to Snowflake
-- [ ] Automate cloud infra with Terraform + Helm
+- [x] Create a React and TypeScript dashboard
+- [x] Deploy an ML inference API with FastAPI
+- [x] Add Docker Compose for local infrastructure
+- [ ] Add end-to-end data quality checks for OpenFDA and Synthea inputs
+- [ ] Expand CI/CD to test ETL, APIs, frontend, Docker, and Terraform
+- [ ] Add API authentication, restricted CORS, rate limiting, and structured logging
+- [ ] Add model monitoring for latency, prediction volume, feature drift, and prediction drift
+- [ ] Add champion/challenger model rollout and automated model promotion
+- [ ] Introduce dbt models, warehouse lineage, and reproducible migrations
+- [ ] Replace mock Snowflake loading with a real warehouse implementation
+- [ ] Add SHAP explanations, calibrated probabilities, and subgroup fairness evaluation
+- [ ] Deploy production workloads with Helm, Kubernetes health checks, autoscaling, and secrets management
+- [ ] Split infrastructure into local, development, staging, and production environments
+- [ ] Add a vertical slice: OpenFDA ingestion to dbt warehouse to MLflow training to API and dashboard
 
 ---
 

@@ -4,7 +4,9 @@ Tests for data loading functionality.
 
 import pytest
 import pandas as pd
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
+
+Mock = MagicMock
 
 from src.data.data_loader import DataLoader, get_engine, load_openfda_events
 from src.config.config_manager import DataConfig
@@ -40,8 +42,8 @@ class TestDataLoader:
     @patch("src.data.data_loader.create_engine")
     def test_init_success(self, mock_create_engine, mock_config):
         """Test successful DataLoader initialization."""
-        mock_engine = Mock()
-        mock_connection = Mock()
+        mock_engine = MagicMock()
+        mock_connection = MagicMock()
         mock_connection.execute.return_value = None
         mock_engine.connect.return_value.__enter__.return_value = mock_connection
         mock_create_engine.return_value = mock_engine
@@ -65,8 +67,8 @@ class TestDataLoader:
     @patch("src.data.data_loader.create_engine")
     def test_load_data_success(self, mock_create_engine, mock_config, sample_data):
         """Test successful data loading."""
-        mock_engine = Mock()
-        mock_connection = Mock()
+        mock_engine = MagicMock()
+        mock_connection = MagicMock()
         mock_connection.execute.return_value = None
         mock_engine.connect.return_value.__enter__.return_value = mock_connection
         mock_create_engine.return_value = mock_engine

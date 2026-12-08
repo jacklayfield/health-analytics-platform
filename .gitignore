@@ -3,34 +3,54 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Airflow __pycache__
-airflow/dags/__pycache__/
-airflow/etl/__pycache__/
-plugins/operators/__pycache__/
-
-# Data folders
-data/raw/
-data/output/
-data/tmp/
-data/processed
-
-# Docker and system files
-*.log
-*.env
-*.pid
-
-# VSCode settings
-.vscode/
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Python virtual environment folders
+# Python virtual environments and caches
+.venv/
 venv/
 .env/
 .envrc/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
-# Models
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Local logs, databases, and process files
+*.log
+*.pid
+*.db
+*.sqlite
+*.sqlite3
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Node.js
+node_modules/
+
+# MLflow and model artifacts
+mlruns/
 models/
+artifacts/
+logs/
+
+# Airflow and data output
+airflow/dags/__pycache__/
+airflow/etl/__pycache__/
+plugins/operators/__pycache__/
+data/raw/
+data/output/
+data/tmp/
+data/processed/
+
+# VS Code and editor files
+.vscode/
+.idea/
+.DS_Store

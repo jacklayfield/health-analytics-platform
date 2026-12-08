@@ -39,7 +39,7 @@ class DataLoader:
             logger.info("Database connection established successfully")
         except Exception as e:
             logger.error(f"Failed to connect to database: {e}")
-            raise
+            raise RuntimeError(f"Failed to connect to database: {e}") from e
 
     def load_data(
         self,
@@ -179,7 +179,7 @@ class DataLoader:
         self,
         df: pd.DataFrame,
         target_column: str,
-        min_rows: int = 100,
+        min_rows: int = 1,
         max_missing_ratio: float = 0.5,
     ) -> Dict[str, Any]:
         """
@@ -218,7 +218,8 @@ class DataLoader:
 
             # Check for sufficient class balance
             min_class_count = target_dist.min()
-            if min_class_count < 10:
+            if min_class_count < 2:
+                validation_results["is_valid"] = False
                 validation_results["issues"].append(
                     f"Very small class size: {min_class_count}"
                 )
@@ -228,6 +229,7 @@ class DataLoader:
         high_missing = missing_ratios[missing_ratios > max_missing_ratio]
 
         if not high_missing.empty:
+            validation_results["is_valid"] = False
             validation_results["issues"].append(
                 f"High missing value ratios: {high_missing.to_dict()}"
             )

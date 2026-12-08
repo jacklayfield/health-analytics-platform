@@ -254,6 +254,11 @@ class ModelEvaluator:
     ) -> Dict[str, Any]:
         """Perform cross-validation for regression."""
         cv_scores = {}
+        sklearn_metrics = {
+            "mse": "neg_mean_squared_error",
+            "mae": "neg_mean_absolute_error",
+            "r2": "r2",
+        }
 
         # Use k-fold for regression
         cv = KFold(
@@ -264,7 +269,10 @@ class ModelEvaluator:
 
         # Calculate CV scores for each metric
         for metric in self.eval_config.metrics["regression"]:
-            scores = cross_val_score(model, X, y, cv=cv, scoring=metric, n_jobs=-1)
+            scoring = sklearn_metrics.get(metric, metric)
+            scores = cross_val_score(model, X, y, cv=cv, scoring=scoring, n_jobs=-1)
+            if metric in {"mse", "mae"}:
+                scores = -scores
             cv_scores[f"cv_{metric}_mean"] = scores.mean()
             cv_scores[f"cv_{metric}_std"] = scores.std()
 
@@ -293,7 +301,10 @@ class ModelEvaluator:
             }
 
             # Add metrics
-            model_info.update(result["metrics"])
+            model_info.update(result.get("metrics", {}))
+            for key, value in result.items():
+                if key not in model_info:
+                    model_info[key] = value
 
             comparison_data.append(model_info)
 
